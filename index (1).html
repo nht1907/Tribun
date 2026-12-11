@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Ahmet'in Tribün Asistanı</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1F4B">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tribün Asistanı">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<style>
+:root{--navy:#0B1F4B;--navy2:#14306F;--yellow:#FFD500;--ink:#FFFFFF;--soft:#C9D6F5}
+*{box-sizing:border-box}
+body{margin:0;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:var(--navy);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);-webkit-tap-highlight-color:transparent}
+main{max-width:520px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:18px}
+h1,h2{margin:0;letter-spacing:.5px;text-transform:uppercase}
+.card{background:var(--navy2);border-left:6px solid var(--yellow);padding:16px 16px 18px;border-radius:6px}
+.card h2{font-size:15px;color:var(--yellow);margin-bottom:10px}
+button{font:inherit;border:0;cursor:pointer;min-height:48px;padding:12px 18px;border-radius:6px;background:var(--yellow);color:var(--navy);font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+button:active{transform:scale(.98)}
+#n{font-size:76px;font-weight:900;line-height:1;color:var(--yellow)}
+#lvl{font-size:16px;font-weight:700;margin-top:4px}
+#say{min-height:48px;margin:12px 0;color:var(--soft);font-size:16px;line-height:1.35}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{min-height:44px;background:var(--navy);color:var(--ink);border:2px solid var(--soft);text-transform:none;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--yellow);color:var(--navy);border-color:var(--yellow)}
+#out{margin-top:12px;font-size:19px;font-weight:700;line-height:1.35;min-height:52px}
+#coupon{border:3px dashed var(--yellow);padding:16px;text-align:center;border-radius:6px}
+#coupon b{display:block;font-size:22px;line-height:1.2}
+#coupon span{display:block;color:var(--soft);margin-top:6px;font-size:14px}
+#wish{display:none;margin-top:14px;font-size:18px;line-height:1.4}
+.conf{position:fixed;top:-12px;width:10px;height:16px;z-index:9;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<header style="padding-top:8px">
+  <div style="display:inline-block;background:var(--yellow);color:var(--navy);font-weight:800;font-size:12px;letter-spacing:2px;padding:4px 10px">15 ARALIK ÖZEL SÜRÜM</div>
+  <h1 style="font-size:40px;line-height:1;margin-top:10px">Ahmet'in<br><span style="color:var(--yellow)">Tribün Asistanı</span></h1>
+  <p id="count" style="margin:10px 0 0;color:var(--soft);font-size:15px"></p>
+</header>
+
+<section class="card" id="gift" style="display:none;text-align:center">
+  <h2>Bugün senin günün</h2>
+  <p style="margin:0;font-size:22px;font-weight:800">İyi ki doğdun Ahmet!</p>
+</section>
+
+<section class="card">
+  <h2>1. Ahmet'in küfür etmediği gün</h2>
+  <div id="n">0</div>
+  <div id="lvl">gün</div>
+  <div id="say" aria-live="polite">Bugüne kadar kayıt: 0</div>
+  <button id="hit" style="width:100%">Bugün küfür etmedim</button>
+</section>
+
+<section class="card">
+  <h2>2. Sansürlü tepki üretici</h2>
+  <div class="chips" id="chips"></div>
+  <button id="gen" style="width:100%">Tepki üret</button>
+  <div id="out" aria-live="polite">Önce kime kızdığını seç.</div>
+</section>
+
+<section class="card">
+  <h2>3. Maç kaybedince</h2>
+  <div id="why" style="font-size:19px;font-weight:700;line-height:1.35;min-height:52px;margin-bottom:12px">Maç mı kaybedildi? Aşağıya bas.</div>
+  <button id="why-btn" style="width:100%">Tepki üret</button>
+</section>
+
+<section class="card">
+  <h2>4. Hediye kuponu</h2>
+  <div id="coupon"><b>1 gün boyunca sınırsız küfür hakkı</b><span>Geçerlilik: 15 Aralık. İtiraz hakkı yoktur.</span></div>
+  <button id="use" style="width:100%;margin-top:12px">Kuponu kullan</button>
+  <div id="wish"><b style="color:var(--yellow)">Kupon onaylandı!</b><br>Kardeşim doğum günün kutlu olsun. Ailen ve sevdiklerinle nice mutlu senelere. İyi ki doğdun göt Ahmet 😂</div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function pick(a){return a[Math.floor(Math.random()*a.length)]}
+
+  var target=new Date('2026-12-15T00:00:00+03:00').getTime();
+  function tick(){
+    var d=target-Date.now();
+    if(d<=0){$('count').textContent='Doğum günü başladı!';$('gift').style.display='block';return}
+    var days=Math.floor(d/864e5),h=Math.floor(d%864e5/36e5),m=Math.floor(d%36e5/6e4);
+    $('count').textContent='Doğum gününe '+days+' gün '+h+' saat '+m+' dakika kaldı.';
+  }
+  tick();setInterval(tick,30000);
+
+  $('hit').onclick=function(){$('say').textContent='Öyle bir gün yok.'};
+
+  var targets=['Sevda','Lodos Fatih','Hakem','VAR','Rakip forvet','Yorumcu'];
+  var sel=targets[0];
+  targets.forEach(function(t){
+    var b=document.createElement('button');
+    b.className='chip';b.textContent=t;b.setAttribute('aria-pressed',t===sel?'true':'false');
+    b.onclick=function(){
+      sel=t;
+      Array.prototype.forEach.call($('chips').children,function(c){c.setAttribute('aria-pressed',c.textContent===sel?'true':'false')});
+    };
+    $('chips').appendChild(b);
+  });
+  var phrases=[
+    function(t){return 'dalanı s....m'},
+    function(t){return 'kafanı s...m'},
+    function(t){return 'ayağını s...m'},
+    function(t){return 'ya s...git'},
+    function(t){return 'böbreğini s....m'},
+    function(t){return 'davşan sezonu açıldı'},
+    function(t){return 'after mafter yok awk'},
+    function(t){return 'napiyon lan mal'},
+    function(t){return 'gerizekalı bu '+(t==='Sevda'?'kız':'çocuk')},
+    function(t){return 'mal değneği'},
+    function(t){return 'kaliteli oç'}
+  ];
+  $('gen').onclick=function(){$('out').textContent=sel+', '+pick(phrases)(sel)+'!'};
+
+  $('why-btn').onclick=function(){$('why').textContent='Seneye ben yokum. Kombine almıyorum.'};
+
+  $('use').onclick=function(){
+    $('wish').style.display='block';
+    var colors=['#FFD500','#FFFFFF','#14306F','#FFD500'];
+    for(var i=0;i<40;i++){
+      var c=document.createElement('span');c.className='conf';
+      c.style.left=Math.random()*100+'vw';
+      c.style.background=colors[i%colors.length];
+      c.style.animationDuration=(2+Math.random()*2)+'s';
+      c.style.animationDelay=(Math.random()*.6)+'s';
+      document.body.appendChild(c);
+      (function(el){setTimeout(function(){el.remove()},5000)})(c);
+    }
+  };
+})();
+</script>
+</body>
+</html>
