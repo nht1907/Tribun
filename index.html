@@ -42,7 +42,7 @@ button:active{transform:scale(.98)}
 <main>
 
 <header style="padding-top:8px">
-  <div style="display:inline-block;background:var(--yellow);color:var(--navy);font-weight:800;font-size:12px;letter-spacing:2px;padding:4px 10px">15 ARALIK ÖZEL SÜRÜM</div>
+  <div style="display:inline-block;background:var(--yellow);color:var(--navy);font-weight:800;font-size:12px;letter-spacing:2px;padding:4px 10px">16 ARALIK ÖZEL SÜRÜM</div>
   <h1 style="font-size:40px;line-height:1;margin-top:10px">Ahmet'in<br><span style="color:var(--yellow)">Tribün Asistanı</span></h1>
   <p id="count" style="margin:10px 0 0;color:var(--soft);font-size:15px"></p>
 </header>
@@ -75,7 +75,7 @@ button:active{transform:scale(.98)}
 
 <section class="card">
   <h2>4. Hediye kuponu</h2>
-  <div id="coupon"><b>1 gün boyunca sınırsız küfür hakkı</b><span>Geçerlilik: 15 Aralık. İtiraz hakkı yoktur.</span></div>
+  <div id="coupon"><b>1 gün boyunca sınırsız küfür hakkı</b><span>Geçerlilik: 16 Aralık. İtiraz hakkı yoktur.</span></div>
   <button id="use" style="width:100%;margin-top:12px">Kuponu kullan</button>
   <div id="wish"><b style="color:var(--yellow)">Kupon onaylandı!</b><br>Kardeşim doğum günün kutlu olsun. Ailen ve sevdiklerinle nice mutlu senelere. İyi ki doğdun göt Ahmet 😂</div>
 </section>
@@ -87,7 +87,7 @@ button:active{transform:scale(.98)}
   var $=function(i){return document.getElementById(i)};
   function pick(a){return a[Math.floor(Math.random()*a.length)]}
 
-  var target=new Date('2026-12-15T00:00:00+03:00').getTime();
+  var target=new Date('2026-12-16T00:00:00+03:00').getTime();
   function tick(){
     var d=target-Date.now();
     if(d<=0){$('count').textContent='Doğum günü başladı!';$('gift').style.display='block';return}
